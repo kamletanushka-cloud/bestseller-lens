@@ -6,7 +6,9 @@ Python and pandas.
 
 **Live demo:** https://bestseller-lens.onrender.com
 
-![Bestseller Lens](screenshot.png)
+   ![Bestseller Lens](lens1.png)
+   ![Charts and insights](lens2.png)
+   
 
 ## Features
 
