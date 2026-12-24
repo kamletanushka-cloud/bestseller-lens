@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestseller Lens | Amazon Books Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <p class="eyebrow">AMAZON BESTSELLERS · DATA STORY</p>
+  <h1>Bestseller Lens 📚</h1>
+  <p class="sub">What makes a book sell? Exploring ratings, reviews, prices and genres with Python & pandas.</p>
+</header>
+
+<section class="stats">
+  <div class="stat"><span id="s-books">–</span><label>Books analysed</label></div>
+  <div class="stat"><span id="s-rating">–</span><label>Average rating</label></div>
+  <div class="stat"><span id="s-reviews">–</span><label>Total reviews</label></div>
+  <div class="stat"><span id="s-price">–</span><label>Average price</label></div>
+</section>
+
+<section class="charts">
+  <div class="card"><h3>Fiction vs Non-Fiction</h3><canvas id="genreChart"></canvas></div>
+  <div class="card"><h3>Bestsellers per Year</h3><canvas id="yearChart"></canvas></div>
+  <div class="card wide"><h3>Rating vs Reviews</h3><canvas id="scatterChart"></canvas></div>
+  <div class="card"><h3>🏆 Top Authors</h3><div id="authors"></div></div>
+  <div class="card"><h3>💡 Insights from the data</h3><ul id="insights"></ul></div>
+</section>
+
+<section class="controls">
+  <input id="search" type="text" placeholder="Search title or author...">
+  <select id="genre"><option>All</option><option>Fiction</option><option>Non Fiction</option></select>
+  <select id="year"><option>All</option></select>
+  <select id="sort">
+    <option value="reviews">Most reviewed</option>
+    <option value="rating">Highest rated</option>
+    <option value="price_low">Price: low to high</option>
+    <option value="price_high">Price: high to low</option>
+    <option value="year">Newest first</option>
+  </select>
+</section>
+
+<p id="count" class="count"></p>
+
+<section class="reading">
+  <div class="reading-head">
+    <div>
+      <h2 id="list-title">📖 My Reading List</h2>
+      <p id="list-count">No books saved yet — tap “Want to read” on any book.</p>
+    </div>
+    <input id="reader-name" type="text" placeholder="Your name (e.g. Tanushka)">
+  </div>
+  <div id="reading-list" class="reading-list"></div>
+</section>
+
+<section id="books" class="books"></section>
+
+<footer>Built by Tanushka · Python · pandas · Flask · Chart.js</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
